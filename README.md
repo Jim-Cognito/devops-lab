@@ -45,6 +45,59 @@ All three nodes should report a status of `Ready`.
 kind delete cluster --name devops-lab
 ```
 
+## Hello World API
+
+A containerised Express and TypeScript API used to demonstrate Kubernetes workload orchestration and internal networking.
+
+### Endpoints
+
+| Endpoint      | Description                             |
+| ------------- | --------------------------------------- |
+| `GET /`       | Basic application response              |
+| `GET /health` | Application health status               |
+| `GET /info`   | Instance hostname, uptime and timestamp |
+
+### Build and deploy
+
+Run the following commands from the repository root with the local cluster running.
+
+```bash
+docker build -t hello-world-api:0.1.0 applications/hello-world-api
+
+kind load docker-image hello-world-api:0.1.0 --name devops-lab
+
+kubectl apply -f infrastructure/kubernetes/hello-world-api/
+```
+
+### Verify deployment
+
+```bash
+kubectl get deployments
+kubectl get replicasets
+kubectl get pods -o wide
+kubectl get services
+```
+
+### Internal connectivity
+
+The API runs with two replicas and is accessible within the cluster through a ClusterIP Service.
+
+Test connectivity and internal DNS resolution:
+
+```bash
+kubectl exec deployment/hello-world-api -- node -e "fetch('http://hello-world-api/info').then(r => r.json()).then(console.log)"
+```
+
+### Architecture
+
+- Two independently scheduled application pods.
+- A Deployment managing the desired application state.
+- A ReplicaSet maintaining the desired replica count.
+- A ClusterIP Service providing stable internal networking.
+- A multi-stage Docker build running as a non-root user.
+
+External access and automated deployment pipelines will be introduced in subsequent development stages.
+
 ## Project status
 
 In active development.
