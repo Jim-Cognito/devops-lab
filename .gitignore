@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Node.js
+node_modules/
+dist/
+coverage/
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+
+# Kubernetes credentials
+kubeconfig
+kubeconfig.yaml
