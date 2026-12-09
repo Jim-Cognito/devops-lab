@@ -4,12 +4,18 @@ import os from 'node:os';
 const app = express();
 const port = Number(process.env.PORT ?? 3000);
 
+let isReady = true;
+
 app.get('/', (_req, res) => {
   res.json({ message: 'Hello from DevOps Lab!' });
 });
 
-app.get('/health', (_req, res) => {
-  res.json({ status: 'healthy' });
+app.get('/health/live', (_req, res) => {
+  res.status(200).json({ status: 'alive' });
+});
+
+app.get('/health/ready', (_req, res) => {
+  res.status(200).json({ status: 'ready' });
 });
 
 app.get('/info', (_req, res) => {

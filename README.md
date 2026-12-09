@@ -51,20 +51,21 @@ A containerised Express and TypeScript API used to demonstrate Kubernetes worklo
 
 ### Endpoints
 
-| Endpoint      | Description                             |
-| ------------- | --------------------------------------- |
-| `GET /`       | Basic application response              |
-| `GET /health` | Application health status               |
-| `GET /info`   | Instance hostname, uptime and timestamp |
+| Endpoint            | Description                             |
+| ------------------- | --------------------------------------- |
+| `GET /`             | Basic application response              |
+| `GET /health/live`  | Application liveness status             |
+| `GET /health/ready` | Application readiness status            |
+| `GET /info`         | Instance hostname, uptime and timestamp |
 
 ### Build and deploy
 
 Run the following commands from the repository root with the local cluster running.
 
 ```bash
-docker build -t hello-world-api:0.1.0 applications/hello-world-api
+docker build -t hello-world-api:0.2.3 applications/hello-world-api
 
-kind load docker-image hello-world-api:0.1.0 --name devops-lab
+kind load docker-image hello-world-api:0.2.3 --name devops-lab
 
 kubectl apply -f infrastructure/kubernetes/hello-world-api/
 ```
@@ -95,8 +96,17 @@ kubectl exec deployment/hello-world-api -- node -e "fetch('http://hello-world-ap
 - A ReplicaSet maintaining the desired replica count.
 - A ClusterIP Service providing stable internal networking.
 - A multi-stage Docker build running as a non-root user.
+- Dedicated liveness and readiness probes for application health monitoring and automatic recovery.
 
 External access and automated deployment pipelines will be introduced in subsequent development stages.
+
+## Engineering experiments
+
+Documented experiments exploring Kubernetes behaviour, failure
+recovery and infrastructure reliability.
+
+- [Health probes and application recovery](docs/experiments/health-probes.md)
+  — Liveness and readiness probes, container recovery and EndpointSlice behaviour.
 
 ## Project status
 

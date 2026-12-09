@@ -19,7 +19,24 @@ spec:
     spec:
       containers:
         - name: hello-world-api
-          image: hello-world-api:0.1.0
+          image: hello-world-api:0.2.3
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 3000
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
