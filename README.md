@@ -108,6 +108,9 @@ recovery and infrastructure reliability.
 - [Health probes and application recovery](docs/experiments/health-probes.md)
   — Liveness and readiness probes, container recovery and EndpointSlice behaviour.
 
+- [Resource management](docs/experiments/resource-management.md)
+  — CPU throttling, memory exhaustion and scheduling constraints.
+
 ## Project status
 
 In active development.
